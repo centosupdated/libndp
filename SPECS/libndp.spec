@@ -1,6 +1,6 @@
 Name: libndp
-Version: 1.6
-Release: 6%{?dist}
+Version: 1.7
+Release: 1%{?dist}
 Summary: Library for Neighbor Discovery Protocol
 Group: System Environment/Libraries
 License: LGPLv2+
@@ -48,6 +48,15 @@ find $RPM_BUILD_ROOT -name \*.la -delete
 %{_libdir}/pkgconfig/*.pc
 
 %changelog
+* Thu Jul 18 2019 Hangbin Liu <haliu@redhat.com> - 1.7-1
+- Update to 1.7
+- libndp: apply filter to raw socket to only accept ND messages
+- libndp: move ndp_sock_{open,close}() after msg parsing functions
+- ndptool: Fix compilation on musl libc
+
+* Tue Jul 16 2019 Hangbin Liu <haliu@redhat.com> - 1.6-7
+- Add libndp gating test (rhbz 1682325)
+
 * Fri Sep 28 2018 Eric Garver <egarver@redhat.com> - 1.6-6
 - Rebuilt for annocheck fixes (rhbz 1630584)
 
