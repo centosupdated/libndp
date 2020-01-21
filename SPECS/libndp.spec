@@ -1,11 +1,18 @@
 Name: libndp
-Version: 1.6
-Release: 6%{?dist}
+Version: 1.7
+Release: 3%{?dist}
 Summary: Library for Neighbor Discovery Protocol
 Group: System Environment/Libraries
 License: LGPLv2+
 URL: http://www.libndp.org/
 Source: http://www.libndp.org/files/libndp-%{version}.tar.gz
+
+Patch1: 0001-ndptool-add-T-target-support.patch
+Patch2: 0002-ndptool-fix-target-parameter-typo.patch
+Patch3: 0003-libndp-close-sockfd-after-using-to-avoid-handle-leak.patch
+Patch4: 0004-libndp-fix-nd_msg-typo-when-setting-target-address.patch
+Patch5: 0005-ndptool-add-D-dest-support.patch
+Patch6: 0006-ndptool-fix-potential-memory-leak-caused-by-strdup.patch
 
 %description
 This package contains a library which provides a wrapper
@@ -23,6 +30,12 @@ necessary for developing programs using libndp.
 
 %prep
 %setup -q
+%patch1 -p1 -b .ndptool_add_T_target_support
+%patch2 -p1 -b .ndptool_fix_target_parameter_typo
+%patch3 -p1 -b .libndp_close_sockfd_after_using
+%patch4 -p1 -b .libndp_fix_nd_msg_typo
+%patch5 -p1 -b .ndptool_add_D_dest_support
+%patch6 -p1 -b .ndptool_fix_potential_memory_leak
 
 %build
 %configure --disable-static
@@ -48,6 +61,25 @@ find $RPM_BUILD_ROOT -name \*.la -delete
 %{_libdir}/pkgconfig/*.pc
 
 %changelog
+* Fri Nov 01 2019 Hangbin Liu <haliu@redhat.com> - 1.7-3
+- ndptool: add -D dest support (rhbz 1697595)
+- ndptool: fix potential memory leak caused by strdup (rhbz 1697595)
+
+* Fri Nov 01 2019 Hangbin Liu <haliu@redhat.com> - 1.7-2
+- ndptool: add -T target support (rhbz 1666194)
+- ndptool: fix target parameter typo (rhbz 1666194)
+- libndp: close sockfd after using to avoid handle leak (rhbz 1666194)
+- libndp: fix nd_msg typo when setting target address (rhbz 1666194)
+
+* Thu Jul 18 2019 Hangbin Liu <haliu@redhat.com> - 1.7-1
+- Update to 1.7
+- libndp: apply filter to raw socket to only accept ND messages
+- libndp: move ndp_sock_{open,close}() after msg parsing functions
+- ndptool: Fix compilation on musl libc
+
+* Tue Jul 16 2019 Hangbin Liu <haliu@redhat.com> - 1.6-7
+- Add libndp gating test (rhbz 1682325)
+
 * Fri Sep 28 2018 Eric Garver <egarver@redhat.com> - 1.6-6
 - Rebuilt for annocheck fixes (rhbz 1630584)
 
