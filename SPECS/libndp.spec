@@ -1,6 +1,6 @@
 Name: libndp
 Version: 1.7
-Release: 3%{?dist}
+Release: 6%{?dist}
 Summary: Library for Neighbor Discovery Protocol
 Group: System Environment/Libraries
 License: LGPLv2+
@@ -13,6 +13,7 @@ Patch3: 0003-libndp-close-sockfd-after-using-to-avoid-handle-leak.patch
 Patch4: 0004-libndp-fix-nd_msg-typo-when-setting-target-address.patch
 Patch5: 0005-ndptool-add-D-dest-support.patch
 Patch6: 0006-ndptool-fix-potential-memory-leak-caused-by-strdup.patch
+Patch7: 0007-libndp-ndptool-use-poll-instead-of-select.patch
 
 %description
 This package contains a library which provides a wrapper
@@ -36,6 +37,7 @@ necessary for developing programs using libndp.
 %patch4 -p1 -b .libndp_fix_nd_msg_typo
 %patch5 -p1 -b .ndptool_add_D_dest_support
 %patch6 -p1 -b .ndptool_fix_potential_memory_leak
+%patch7 -p1 -b .ndptool_use_poll
 
 %build
 %configure --disable-static
@@ -61,6 +63,15 @@ find $RPM_BUILD_ROOT -name \*.la -delete
 %{_libdir}/pkgconfig/*.pc
 
 %changelog
+* Mon Apr 26 2021 Hangbin Liu <haliu@redhat.com> - 1.7-6
+- Bump the version number due to conflict with (rhbz 1937721)
+
+* Fri Mar 12 2021 Hangbin Liu <haliu@redhat.com> - 1.7-5
+- Bump the version number due to conflict with (rhbz 1937721)
+
+* Fri Mar 05 2021 Hangbin Liu <haliu@redhat.com> - 1.7-4
+- libndp,ndptool: use poll() instead of select (rhbz 1933041)
+
 * Fri Nov 01 2019 Hangbin Liu <haliu@redhat.com> - 1.7-3
 - ndptool: add -D dest support (rhbz 1697595)
 - ndptool: fix potential memory leak caused by strdup (rhbz 1697595)
